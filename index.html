@@ -1,0 +1,1944 @@
+<!doctype html>
+<html lang="fr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cabinet d'Appuis Scolaire MANI — Soutien Scolaire à Niamey 2000</title>
+    <meta
+      name="description"
+      content="Cabinet d'Appuis Scolaire MANI à Niamey 2000 (Niger) : soutien scolaire du Primaire au Lycée, préparation intensive aux examens CFEPD, BEPC et Baccalauréat, cours en présentiel et à domicile."
+    />
+    <meta property="og:title" content="Cabinet d'Appuis Scolaire MANI — Soutien Scolaire à Niamey 2000" />
+    <meta
+      property="og:description"
+      content="Accompagnement scolaire personnalisé du Primaire au Lycée à Niamey 2000. Préparation aux examens nationaux CFEPD, BEPC et BAC (Séries A, C, D)."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Polices typographiques académiques : Plus Jakarta Sans (Titres), DM Sans (Corps), JetBrains Mono (Chiffres & Identifiants) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN (permet une exécution autonome immédiate du fichier index.html) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                DEFAULT: '#1E3A8A',
+                dark: '#0F172A',
+              },
+              academic: {
+                DEFAULT: '#2563EB',
+                hover: '#1D4ED8',
+              },
+              ambercta: {
+                DEFAULT: '#F59E0B',
+                hover: '#D97706',
+              },
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons via CDN (complété par des icônes vectorielles SVG intégrées pour garantir l'affichage hors ligne) -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <style>
+      :root {
+        --mani-navy: #1e3a8a;
+        --mani-navy-deep: #0f172a;
+        --mani-blue: #2563eb;
+        --mani-amber: #f59e0b;
+        --mani-canvas: #f8fafc;
+      }
+
+      body {
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+        background-color: var(--mani-canvas);
+        color: #0f172a;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      .font-display {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Transitions fluides du carrousel Hero (propriétés compositor uniquement) */
+      .hero-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: scale(1.015);
+        transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+      }
+
+      .hero-slide.is-active {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+        z-index: 10;
+      }
+
+      /* Respect des préférences d'accessibilité liées aux animations */
+      @media (prefers-reduced-motion: reduce) {
+        .hero-slide,
+        .env-track,
+        * {
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+
+    <script>
+      /**
+       * Gestionnaire de secours du logo officiel :
+       * Si l'image du logo ne peut pas être chargée, son conteneur est masqué
+       * et le badge typographique "MANI" est affiché proprement à la place.
+       */
+      function handleLogoError(imgElement, fallbackId) {
+        if (imgElement) {
+          imgElement.style.display = 'none';
+          imgElement.setAttribute('aria-hidden', 'true');
+          if (imgElement.parentElement) {
+            imgElement.parentElement.style.display = 'none';
+          }
+        }
+        const fallbackBadge = document.getElementById(fallbackId);
+        if (fallbackBadge) {
+          fallbackBadge.classList.remove('hidden');
+          fallbackBadge.classList.add('inline-flex');
+          fallbackBadge.removeAttribute('aria-hidden');
+        }
+      }
+
+      /**
+       * Gestionnaire de secours pour les visuels photographiques :
+       * Garantit qu'aucun cadre d'image brisé n'apparaît jamais à l'écran.
+       */
+      function handlePhotoError(imgElement, fallbackId) {
+        if (imgElement) {
+          imgElement.style.display = 'none';
+        }
+        const fallbackContainer = document.getElementById(fallbackId);
+        if (fallbackContainer) {
+          fallbackContainer.classList.remove('hidden');
+          fallbackContainer.classList.add('flex');
+        }
+      }
+    </script>
+  </head>
+
+  <body class="bg-[#F8FAFC] text-[#0F172A] selection:bg-[#2563EB] selection:text-white">
+    <!-- Lien d'évitement pour l'accessibilité clavier -->
+    <a
+      href="#contenu-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#1E3A8A] focus:text-white focus:font-semibold"
+    >
+      Aller directement au contenu principal
+    </a>
+
+    <!-- =======================================================================
+         1. BARRE DE NAVIGATION (Header Sticky · Contrat strict à 3 zones)
+         ======================================================================= -->
+    <header class="sticky top-0 z-40 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200">
+      <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6 lg:gap-8">
+        <!-- Zone 1 : Identité visuelle (Logo + Nom sur une seule ligne) -->
+        <a
+          href="#accueil"
+          class="flex items-center gap-3 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-lg py-1"
+          aria-label="Accueil — Cabinet d'Appuis Scolaire MANI"
+        >
+          <span class="inline-flex items-center justify-center h-11 w-11 rounded-lg bg-white border border-slate-200 overflow-hidden shrink-0">
+            <img
+              id="nav-logo-img"
+              src="/assets/aistudio/logo_mani_v3__1_-removebg-preview_d90f26d5.png"
+              alt="Logo du Cabinet d'Appuis Scolaire MANI"
+              onerror="handleLogoError(this, 'nav-logo-fallback')"
+              class="w-full h-full object-contain scale-[1.45] origin-bottom"
+            />
+          </span>
+          <span
+            id="nav-logo-fallback"
+            aria-hidden="true"
+            class="hidden items-center justify-center h-10 px-2.5 rounded-lg bg-[#1E3A8A] text-white font-display font-extrabold text-sm tracking-wider border-b-2 border-[#F59E0B] shrink-0"
+          >
+            MANI
+          </span>
+          <span class="font-display font-bold text-sm sm:text-base lg:text-lg tracking-tight text-[#1E3A8A] whitespace-nowrap shrink-0">
+            Cabinet d'Appuis Scolaire MANI
+          </span>
+        </a>
+
+        <!-- Zone 2 : Liens d'ancrage (Desktop) -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600" aria-label="Navigation principale">
+          <a
+            href="#accueil"
+            class="hover:text-[#1E3A8A] hover:underline underline-offset-4 decoration-[#2563EB] decoration-2 transition-colors whitespace-nowrap shrink-0 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded"
+          >
+            Accueil
+          </a>
+          <a
+            href="#programmes"
+            class="hover:text-[#1E3A8A] hover:underline underline-offset-4 decoration-[#2563EB] decoration-2 transition-colors whitespace-nowrap shrink-0 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded"
+          >
+            Nos Programmes
+          </a>
+          <a
+            href="#methodologie"
+            class="hover:text-[#1E3A8A] hover:underline underline-offset-4 decoration-[#2563EB] decoration-2 transition-colors whitespace-nowrap shrink-0 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded"
+          >
+            Méthodologie
+          </a>
+          <a
+            href="#environnement"
+            class="hover:text-[#1E3A8A] hover:underline underline-offset-4 decoration-[#2563EB] decoration-2 transition-colors whitespace-nowrap shrink-0 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded"
+          >
+            Vie du Cabinet
+          </a>
+          <a
+            href="#contact"
+            class="hover:text-[#1E3A8A] hover:underline underline-offset-4 decoration-[#2563EB] decoration-2 transition-colors whitespace-nowrap shrink-0 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded"
+          >
+            Contact
+          </a>
+        </nav>
+
+        <!-- Zone 3 : Action principale unique + bouton menu mobile -->
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="#contact"
+            class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-display font-bold text-sm transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
+          >
+            Inscrire un élève
+          </a>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-[#1E3A8A] hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Ouvrir le menu de navigation"
+          >
+            <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile déroulant -->
+      <nav
+        id="mobile-menu"
+        class="hidden lg:hidden bg-white border-b border-slate-200 shadow-lg"
+        aria-label="Navigation mobile"
+      >
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
+          <a href="#accueil" class="mobile-nav-link px-3 py-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#1E3A8A]">Accueil</a>
+          <a href="#programmes" class="mobile-nav-link px-3 py-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#1E3A8A]">Nos Programmes</a>
+          <a href="#methodologie" class="mobile-nav-link px-3 py-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#1E3A8A]">Méthodologie</a>
+          <a href="#environnement" class="mobile-nav-link px-3 py-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#1E3A8A]">Galerie &amp; Vie du Cabinet</a>
+          <a href="#contact" class="mobile-nav-link px-3 py-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#1E3A8A]">Contact</a>
+          <div class="pt-3 mt-2 border-t border-slate-100">
+            <a
+              href="#contact"
+              class="mobile-nav-link flex items-center justify-center w-full px-4 py-3 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-display font-bold text-sm transition-colors"
+            >
+              Inscrire un élève
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenu-principal">
+      <!-- =======================================================================
+           2. SECTION HERO AVEC CARROUSEL PRINCIPAL (3 Diapositives)
+           ======================================================================= -->
+      <section id="accueil" class="relative bg-[#0F172A] overflow-hidden" aria-roledescription="carrousel" aria-label="Présentation du Cabinet d'Appuis Scolaire MANI">
+        <div class="relative min-h-[540px] sm:min-h-[580px] lg:min-h-[630px] w-full">
+          <!-- Diapositive 1 -->
+          <article class="hero-slide is-active" data-slide="0" aria-hidden="false">
+            <img
+              src="/src/assets/images/hero_excellence_niamey_1796193740906.jpg"
+              alt="Élèves concentrés dans une salle d'étude lumineuse au Cabinet d'Appuis Scolaire MANI à Niamey"
+              referrerpolicy="no-referrer"
+              onerror="handlePhotoError(this, 'hero-fallback-0')"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div id="hero-fallback-0" class="hidden absolute inset-0 bg-gradient-to-br from-[#1E3A8A] via-[#0F172A] to-[#1E293B] items-center justify-center"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0F172A]/90 via-[#0F172A]/70 to-[#0F172A]/30"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center py-16 sm:py-20">
+              <div class="max-w-2xl">
+                <p class="text-sm font-medium text-[#F59E0B] tracking-wide mb-4">
+                  Quartier Niamey 2000 &middot; Primaire, Collège &amp; Lycée
+                </p>
+                <h1 class="font-display font-extrabold text-white text-balance leading-[1.12] tracking-tight mb-5" style="font-size: clamp(2.125rem, 4.2vw, 3.5rem);">
+                  L'excellence scolaire à Niamey 2000
+                </h1>
+                <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mb-8">
+                  Un soutien scolaire personnalisé du Primaire au Lycée pour consolider les bases, acquérir une méthode de travail rigoureuse et progresser durablement tout au long de l'année.
+                </p>
+                <div class="flex flex-wrap items-center gap-4">
+                  <a
+                    href="#contact"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-display font-bold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    Inscrire un élève
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </a>
+                  <a
+                    href="#programmes"
+                    class="inline-flex items-center justify-center px-5 py-3.5 rounded-lg border border-white/30 hover:bg-white/10 text-white font-medium text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    Découvrir nos programmes
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Diapositive 2 -->
+          <article class="hero-slide" data-slide="1" aria-hidden="true">
+            <img
+              src="/src/assets/images/hero_exam_prep_1796193741001.jpg"
+              alt="Séance de préparation intensive aux examens nationaux CFEPD, BEPC et Baccalauréat"
+              referrerpolicy="no-referrer"
+              onerror="handlePhotoError(this, 'hero-fallback-1')"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div id="hero-fallback-1" class="hidden absolute inset-0 bg-gradient-to-br from-[#1E3A8A] via-[#0F172A] to-[#1E293B] items-center justify-center"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0F172A]/90 via-[#0F172A]/70 to-[#0F172A]/30"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center py-16 sm:py-20">
+              <div class="max-w-2xl">
+                <p class="text-sm font-medium text-[#F59E0B] tracking-wide mb-4">
+                  Examens Nationaux &middot; CFEPD, BEPC &amp; BAC (A, C, D)
+                </p>
+                <h2 class="font-display font-extrabold text-white text-balance leading-[1.12] tracking-tight mb-5" style="font-size: clamp(2.125rem, 4.2vw, 3.5rem);">
+                  Préparation intensive aux examens nationaux
+                </h2>
+                <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mb-8">
+                  Entraînement régulier sur les annales officielles du Niger, correction détaillée et examens blancs en conditions réelles pour aborder le CFEPD, le BEPC et le Baccalauréat avec confiance.
+                </p>
+                <div class="flex flex-wrap items-center gap-4">
+                  <a
+                    href="#contact"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-display font-bold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    Préparer un examen
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </a>
+                  <a
+                    href="#environnement"
+                    class="inline-flex items-center justify-center px-5 py-3.5 rounded-lg border border-white/30 hover:bg-white/10 text-white font-medium text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    Voir nos simulations
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Diapositive 3 -->
+          <article class="hero-slide" data-slide="2" aria-hidden="true">
+            <img
+              src="/src/assets/images/hero_individual_mentoring_1796193741124.jpg"
+              alt="Enseignant qualifié accompagnant individuellement un élève lors d'une séance de tutorat"
+              referrerpolicy="no-referrer"
+              onerror="handlePhotoError(this, 'hero-fallback-2')"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div id="hero-fallback-2" class="hidden absolute inset-0 bg-gradient-to-br from-[#1E3A8A] via-[#0F172A] to-[#1E293B] items-center justify-center"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0F172A]/90 via-[#0F172A]/70 to-[#0F172A]/30"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center py-16 sm:py-20">
+              <div class="max-w-2xl">
+                <p class="text-sm font-medium text-[#F59E0B] tracking-wide mb-4">
+                  Encadrement Pédagogique &middot; En Cabinet ou à Domicile
+                </p>
+                <h2 class="font-display font-extrabold text-white text-balance leading-[1.12] tracking-tight mb-5" style="font-size: clamp(2.125rem, 4.2vw, 3.5rem);">
+                  Suivi individualisé et enseignants qualifiés
+                </h2>
+                <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mb-8">
+                  Chaque élève est diagnostiqué dès son arrivée afin de cibler ses points faibles, adapter le rythme des séances et fournir un compte-rendu régulier aux parents.
+                </p>
+                <div class="flex flex-wrap items-center gap-4">
+                  <a
+                    href="#contact"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-display font-bold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    Demander un bilan
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </a>
+                  <a
+                    href="#methodologie"
+                    class="inline-flex items-center justify-center px-5 py-3.5 rounded-lg border border-white/30 hover:bg-white/10 text-white font-medium text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    Notre méthodologie
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contrôles du carrousel Hero (Flèches + Indicateurs) -->
+          <div class="absolute inset-x-0 bottom-5 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2" role="tablist" aria-label="Choisir une diapositive">
+              <button
+                type="button"
+                class="hero-dot h-2.5 w-8 rounded-full bg-[#F59E0B] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                data-slide-to="0"
+                aria-label="Diapositive 1 : L'excellence scolaire à Niamey 2000"
+                aria-selected="true"
+              ></button>
+              <button
+                type="button"
+                class="hero-dot h-2.5 w-3 rounded-full bg-white/40 hover:bg-white/70 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                data-slide-to="1"
+                aria-label="Diapositive 2 : Préparation aux examens nationaux"
+                aria-selected="false"
+              ></button>
+              <button
+                type="button"
+                class="hero-dot h-2.5 w-3 rounded-full bg-white/40 hover:bg-white/70 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                data-slide-to="2"
+                aria-label="Diapositive 3 : Suivi individualisé"
+                aria-selected="false"
+              ></button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="hero-prev"
+                type="button"
+                class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#0F172A]/70 hover:bg-[#1E3A8A] text-white border border-white/20 backdrop-blur-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                aria-label="Diapositive précédente"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button
+                id="hero-next"
+                type="button"
+                class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#0F172A]/70 hover:bg-[#1E3A8A] text-white border border-white/20 backdrop-blur-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                aria-label="Diapositive suivante"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           BANDEAU DE REPÈRES IMMÉDIATS (Adjacent au Hero)
+           ======================================================================= -->
+      <section class="bg-white border-b border-slate-200" aria-label="Informations clés du cabinet">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+            <div class="py-5 sm:px-6 first:pl-0">
+              <p class="font-display font-bold text-base text-[#1E3A8A]">Quartier Niamey 2000</p>
+              <p class="text-sm text-slate-600 mt-0.5">Cadre calme et facilement accessible à Niamey</p>
+            </div>
+            <div class="py-5 sm:px-6">
+              <p class="font-display font-bold text-base text-[#1E3A8A] tabular-nums">Du CI à la Terminale</p>
+              <p class="text-sm text-slate-600 mt-0.5">Primaire, Collège et Lycée (Séries A, C, D)</p>
+            </div>
+            <div class="py-5 sm:px-6">
+              <p class="font-display font-bold text-base text-[#1E3A8A]">Présentiel &amp; Domicile</p>
+              <p class="text-sm text-slate-600 mt-0.5">Au siège du cabinet ou répétiteur chez vous</p>
+            </div>
+            <div class="py-5 sm:px-6 last:pr-0">
+              <p class="font-display font-bold text-base text-[#1E3A8A]">Examens Nationaux</p>
+              <p class="text-sm text-slate-600 mt-0.5">Préparation ciblée CFEPD, BEPC et Baccalauréat</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           3. SECTION "NOS PROGRAMMES & NIVEAUX"
+           ======================================================================= -->
+      <section id="programmes" class="py-16 sm:py-24 bg-[#F8FAFC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div class="max-w-2xl">
+              <p class="text-sm font-semibold text-[#2563EB] mb-2">
+                Parcours Académiques
+              </p>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A] tracking-tight text-balance">
+                Nos programmes d'appui par cycle et formule
+              </h2>
+              <p class="text-base text-slate-600 mt-3 leading-relaxed">
+                Chaque cycle scolaire répond à des objectifs précis : consolider la lecture et le calcul au Primaire, structurer le raisonnement au Collège et maîtriser les épreuves à fort coefficient au Lycée.
+              </p>
+            </div>
+
+            <!-- Contrôle segmenté fonctionnel pour filtrer les cartes programmes -->
+            <div
+              class="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-200/70 rounded-lg self-start lg:self-auto"
+              role="tablist"
+              aria-label="Filtrer les programmes par niveau"
+            >
+              <button
+                type="button"
+                class="program-filter px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium bg-white text-[#1E3A8A] shadow-sm transition-colors whitespace-nowrap shrink-0"
+                data-filter="all"
+              >
+                Tous les cycles
+              </button>
+              <button
+                type="button"
+                class="program-filter px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium text-slate-600 hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0"
+                data-filter="primaire"
+              >
+                Primaire
+              </button>
+              <button
+                type="button"
+                class="program-filter px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium text-slate-600 hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0"
+                data-filter="college"
+              >
+                Collège
+              </button>
+              <button
+                type="button"
+                class="program-filter px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium text-slate-600 hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0"
+                data-filter="lycee"
+              >
+                Lycée
+              </button>
+              <button
+                type="button"
+                class="program-filter px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium text-slate-600 hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0"
+                data-filter="formules"
+              >
+                Formules
+              </button>
+            </div>
+          </div>
+
+          <!-- Grille asymétrique des programmes -->
+          <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+            <!-- Carte 01 : Cycle Primaire -->
+            <article
+              class="program-card lg:col-span-6 bg-white border border-slate-200 rounded-xl p-7 sm:p-8 flex flex-col justify-between transition-colors hover:border-[#2563EB]/40"
+              data-category="primaire"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs font-medium text-slate-500">
+                    01. Fondamentaux &middot; CI au CM2
+                  </span>
+                  <span class="font-mono text-xs font-semibold text-[#2563EB] tabular-nums">CFEPD</span>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-[#0F172A] mb-3">
+                  Cycle Primaire
+                </h3>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                  Accompagnement quotidien pour ancrer les réflexes essentiels dès les premières classes et préparer sereinement l'entrée au collège.
+                </p>
+                <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-5 mb-7">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-[#2563EB] font-bold mt-0.5" aria-hidden="true">&mdash;</span>
+                    <span>Aide aux devoirs encadrée après les cours et organisation du cartable.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-[#2563EB] font-bold mt-0.5" aria-hidden="true">&mdash;</span>
+                    <span>Maîtrise de la lecture fluide, dictée, orthographe et expression écrite.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-[#2563EB] font-bold mt-0.5" aria-hidden="true">&mdash;</span>
+                    <span>Calcul mental, opérations fondamentales et résolution de problèmes (CM1–CM2).</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+                <span class="text-xs text-slate-500">En cabinet ou à domicile</span>
+                <button
+                  type="button"
+                  onclick="selectProgramForRegistration('Primaire (CI - CM2)', 'Aide aux devoirs complète')"
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A8A] hover:text-[#2563EB] transition-colors whitespace-nowrap shrink-0"
+                >
+                  Pré-inscrire en Primaire
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Carte 02 : Collège -->
+            <article
+              class="program-card lg:col-span-6 bg-white border border-slate-200 rounded-xl p-7 sm:p-8 flex flex-col justify-between transition-colors hover:border-[#2563EB]/40"
+              data-category="college"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs font-medium text-slate-500">
+                    02. Consolidation &middot; 6e à la 3e
+                  </span>
+                  <span class="font-mono text-xs font-semibold text-[#2563EB] tabular-nums">BEPC</span>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-[#0F172A] mb-3">
+                  Collège (6e &ndash; 3e)
+                </h3>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                  Renforcement disciplinaire dans les matières scientifiques et littéraires pour combler les lacunes et réussir le passage en classe supérieure.
+                </p>
+                <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-5 mb-7">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-[#2563EB] font-bold mt-0.5" aria-hidden="true">&mdash;</span>
+                    <span>Mathématiques, Physique-Chimie et SVT : exercices gradués et démonstrations.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-[#2563EB] font-bold mt-0.5" aria-hidden="true">&mdash;</span>
+                    <span>Français et Anglais : grammaire, rédaction, compréhension de texte et expression.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-[#2563EB] font-bold mt-0.5" aria-hidden="true">&mdash;</span>
+                    <span>Classe de 3e : entraînement intensif sur les sujets types du BEPC.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+                <span class="text-xs text-slate-500">Matières au choix ou pack complet</span>
+                <button
+                  type="button"
+                  onclick="selectProgramForRegistration('Collège (3e - Préparation BEPC)', 'Mathématiques')"
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A8A] hover:text-[#2563EB] transition-colors whitespace-nowrap shrink-0"
+                >
+                  Pré-inscrire au Collège
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Carte 03 : Lycée (Colonne plus large col-span-7 sur desktop) -->
+            <article
+              class="program-card lg:col-span-7 bg-white border border-slate-200 rounded-xl p-7 sm:p-8 flex flex-col justify-between transition-colors hover:border-[#2563EB]/40"
+              data-category="lycee"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs font-medium text-slate-500">
+                    03. Spécialisation &middot; 2nde, 1ère &amp; Terminale
+                  </span>
+                  <span class="font-mono text-xs font-semibold text-[#2563EB] tabular-nums">BAC A &middot; C &middot; D</span>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-[#0F172A] mb-3">
+                  Lycée &amp; Préparation au Baccalauréat
+                </h3>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                  Cours d'appui ciblés selon la série de l'élève pour acquérir la rigueur analytique, maîtriser la méthodologie d'examen et viser une mention au Baccalauréat.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-slate-100 pt-5 mb-7">
+                  <div class="p-4 rounded-lg bg-[#F8FAFC] border border-slate-200/80">
+                    <p class="font-display font-bold text-sm text-[#1E3A8A]">Série A (Littéraire)</p>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                      Dissertation philosophique, commentaire composé, français, langues et histoire-géographie.
+                    </p>
+                  </div>
+                  <div class="p-4 rounded-lg bg-[#F8FAFC] border border-slate-200/80">
+                    <p class="font-display font-bold text-sm text-[#1E3A8A]">Série C (Maths &amp; Sc.)</p>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                      Analyse, algèbre, géométrie avancée, mécanique et physique-chimie approfondie.
+                    </p>
+                  </div>
+                  <div class="p-4 rounded-lg bg-[#F8FAFC] border border-slate-200/80">
+                    <p class="font-display font-bold text-sm text-[#1E3A8A]">Série D (Sc. Exp.)</p>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                      SVT, chimie organique, physique appliquée et mathématiques ciblées pour le BAC D.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+                <span class="text-xs text-slate-500">Séances renforcées dès le 1er trimestre</span>
+                <button
+                  type="button"
+                  onclick="selectProgramForRegistration('Lycée (Terminale Série D)', 'Mathématiques')"
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A8A] hover:text-[#2563EB] transition-colors whitespace-nowrap shrink-0"
+                >
+                  Pré-inscrire au Lycée
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Carte 04 : Comparatif interactif Présentiel vs À Domicile (col-span-5) -->
+            <article
+              class="program-card lg:col-span-5 bg-[#1E3A8A] text-white rounded-xl p-7 sm:p-8 flex flex-col justify-between"
+              data-category="formules"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <span class="text-xs font-medium text-blue-200">
+                    04. Choix du cadre d'étude
+                  </span>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-white mb-4">
+                  En présentiel ou à domicile
+                </h3>
+
+                <!-- Sélecteur interactif de formule -->
+                <div class="inline-flex p-1 rounded-lg bg-[#0F172A]/60 border border-white/15 mb-6" role="tablist" aria-label="Comparer les formats de cours">
+                  <button
+                    type="button"
+                    id="tab-presentiel"
+                    class="formula-tab px-3.5 py-2 rounded-md text-xs font-semibold bg-[#F59E0B] text-[#0F172A] transition-colors whitespace-nowrap shrink-0"
+                    data-formula="presentiel"
+                    aria-selected="true"
+                  >
+                    Au Cabinet (Niamey 2000)
+                  </button>
+                  <button
+                    type="button"
+                    id="tab-domicile"
+                    class="formula-tab px-3.5 py-2 rounded-md text-xs font-semibold text-blue-100 hover:text-white transition-colors whitespace-nowrap shrink-0"
+                    data-formula="domicile"
+                    aria-selected="false"
+                  >
+                    À Domicile
+                  </button>
+                </div>
+
+                <!-- Panneau Présentiel -->
+                <div id="panel-presentiel" class="space-y-3 text-sm text-blue-100 leading-relaxed">
+                  <p class="text-white font-medium">
+                    Au siège du Cabinet à Niamey 2000 :
+                  </p>
+                  <ul class="space-y-2.5">
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-[#F59E0B] font-bold" aria-hidden="true">&mdash;</span>
+                      <span>Salles d'étude calmes, équipées et propices à la concentration.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-[#F59E0B] font-bold" aria-hidden="true">&mdash;</span>
+                      <span>Groupes restreints et homogènes favorisant une saine émulation.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-[#F59E0B] font-bold" aria-hidden="true">&mdash;</span>
+                      <span>Accès direct aux séances d'examens blancs supervisés.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Panneau À Domicile -->
+                <div id="panel-domicile" class="hidden space-y-3 text-sm text-blue-100 leading-relaxed">
+                  <p class="text-white font-medium">
+                    Un répétiteur qualifié se déplace chez vous :
+                  </p>
+                  <ul class="space-y-2.5">
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-[#F59E0B] font-bold" aria-hidden="true">&mdash;</span>
+                      <span>Horaires flexibles adaptés à l'emploi du temps familial à Niamey.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-[#F59E0B] font-bold" aria-hidden="true">&mdash;</span>
+                      <span>Attention exclusive 100 % centrée sur les besoins de votre enfant.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-[#F59E0B] font-bold" aria-hidden="true">&mdash;</span>
+                      <span>Échange direct avec les parents après chaque séance de travail.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="pt-6 mt-6 border-t border-white/15">
+                <button
+                  type="button"
+                  id="formula-cta-btn"
+                  onclick="selectFormulaFromCard()"
+                  class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-display font-bold text-sm transition-colors whitespace-nowrap"
+                >
+                  Choisir la formule au Cabinet
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           4. SECTION MÉTHODOLOGIE & CARROUSEL "L'ENVIRONNEMENT D'APPRENTISSAGE"
+           ======================================================================= -->
+      <section id="methodologie" class="py-16 sm:py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- En-tête Méthodologie en 3 étapes concrètes -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-slate-200">
+            <div class="lg:col-span-5">
+              <p class="text-sm font-semibold text-[#2563EB] mb-2">
+                Approche Pédagogique
+              </p>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A] tracking-tight text-balance">
+                Une méthode structurée en trois temps
+              </h2>
+              <p class="text-base text-slate-600 mt-3 leading-relaxed">
+                Pas d'improvisation : nous évaluons le niveau réel de l'élève, établissons un plan de progression clair et impliquons les parents à chaque étape.
+              </p>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div class="pt-2">
+                <p class="font-mono text-sm font-semibold text-[#2563EB] mb-2 tabular-nums">01.</p>
+                <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Diagnostic initial</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Entretien et test de positionnement pour identifier précisément les acquis et les notions à reprendre.
+                </p>
+              </div>
+              <div class="pt-2">
+                <p class="font-mono text-sm font-semibold text-[#2563EB] mb-2 tabular-nums">02.</p>
+                <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Pratique encadrée</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Reprise de cours, méthodologie de résolution d'exercices et passage régulier au tableau.
+                </p>
+              </div>
+              <div class="pt-2">
+                <p class="font-mono text-sm font-semibold text-[#2563EB] mb-2 tabular-nums">03.</p>
+                <h3 class="font-display font-bold text-lg text-[#0F172A] mb-2">Bilans &amp; Devoirs</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Devoirs surveillés, examens blancs périodiques et restitution claire aux familles.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carrousel Horizontal : L'Environnement d'Apprentissage (Galerie & Vie du Cabinet) -->
+          <div id="environnement" class="pt-14 scroll-mt-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p class="text-sm font-semibold text-[#2563EB] mb-2">
+                  Galerie &amp; Vie du Cabinet
+                </p>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-[#0F172A] tracking-tight">
+                  L'environnement d'apprentissage
+                </h3>
+              </div>
+
+              <!-- Flèches de navigation du carrousel multi-cartes -->
+              <div class="flex items-center gap-2 self-start sm:self-auto">
+                <button
+                  id="env-prev"
+                  type="button"
+                  class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[#1E3A8A] disabled:opacity-40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                  aria-label="Carte précédente de l'environnement d'apprentissage"
+                >
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6"></path>
+                  </svg>
+                </button>
+                <button
+                  id="env-next"
+                  type="button"
+                  class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[#1E3A8A] disabled:opacity-40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                  aria-label="Carte suivante de l'environnement d'apprentissage"
+                >
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Piste du carrousel horizontal (1 carte sur mobile, 2 sur tablette, 3 visibles sur desktop) -->
+            <div class="overflow-hidden">
+              <div
+                id="env-track"
+                class="env-track flex transition-transform duration-500 ease-out -mx-3"
+              >
+                <!-- Carte 1 : Séances en petits groupes -->
+                <div class="env-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-3">
+                  <article class="h-full bg-[#F8FAFC] border border-slate-200 rounded-xl overflow-hidden flex flex-col">
+                    <div class="relative aspect-[4/3] bg-slate-200 overflow-hidden">
+                      <img
+                        src="/src/assets/images/env_small_group_1796193741598.jpg"
+                        alt="Séance de soutien scolaire en petit groupe encadrée par une enseignante"
+                        referrerpolicy="no-referrer"
+                        onerror="handlePhotoError(this, 'env-fallback-1')"
+                        class="w-full h-full object-cover"
+                      />
+                      <div id="env-fallback-1" class="hidden w-full h-full bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] items-center justify-center p-6 text-white text-center font-display font-bold">
+                        Séances en petits groupes
+                      </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                      <p class="text-xs font-medium text-slate-500 mb-1.5">Encadrement collectif ciblé</p>
+                      <h4 class="font-display font-bold text-lg text-[#0F172A] mb-2">
+                        Séances en petits groupes
+                      </h4>
+                      <p class="text-sm text-slate-600 leading-relaxed">
+                        Des groupes à effectif maîtrisé par niveau afin que chaque élève participe activement, pose ses questions sans retenue et progresse au contact de ses pairs.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Carte 2 : Tutorat individuel -->
+                <div class="env-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-3">
+                  <article class="h-full bg-[#F8FAFC] border border-slate-200 rounded-xl overflow-hidden flex flex-col">
+                    <div class="relative aspect-[4/3] bg-slate-200 overflow-hidden">
+                      <img
+                        src="/src/assets/images/hero_individual_mentoring_1796193741124.jpg"
+                        alt="Séance de tutorat individuel entre un enseignant et un élève"
+                        referrerpolicy="no-referrer"
+                        onerror="handlePhotoError(this, 'env-fallback-2')"
+                        class="w-full h-full object-cover"
+                      />
+                      <div id="env-fallback-2" class="hidden w-full h-full bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] items-center justify-center p-6 text-white text-center font-display font-bold">
+                        Tutorat individuel
+                      </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                      <p class="text-xs font-medium text-slate-500 mb-1.5">Accompagnement sur mesure</p>
+                      <h4 class="font-display font-bold text-lg text-[#0F172A] mb-2">
+                        Tutorat individuel
+                      </h4>
+                      <p class="text-sm text-slate-600 leading-relaxed">
+                        Un face-à-face pédagogique dédié pour débloquer les notions difficiles en mathématiques, sciences physiques ou expression écrite au rythme exact de l'élève.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Carte 3 : Simulations d'examens blancs -->
+                <div class="env-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-3">
+                  <article class="h-full bg-[#F8FAFC] border border-slate-200 rounded-xl overflow-hidden flex flex-col">
+                    <div class="relative aspect-[4/3] bg-slate-200 overflow-hidden">
+                      <img
+                        src="/src/assets/images/env_mock_exams_1796193741355.jpg"
+                        alt="Élèves en situation d'examen blanc surveillé et chronométré"
+                        referrerpolicy="no-referrer"
+                        onerror="handlePhotoError(this, 'env-fallback-3')"
+                        class="w-full h-full object-cover"
+                      />
+                      <div id="env-fallback-3" class="hidden w-full h-full bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] items-center justify-center p-6 text-white text-center font-display font-bold">
+                        Simulations d'examens blancs
+                      </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                      <p class="text-xs font-medium text-slate-500 mb-1.5">Conditions réelles d'épreuve</p>
+                      <h4 class="font-display font-bold text-lg text-[#0F172A] mb-2">
+                        Simulations d'examens blancs
+                      </h4>
+                      <p class="text-sm text-slate-600 leading-relaxed">
+                        Des compositions chronométrées et corrigées selon les barèmes officiels pour apprendre à gérer son temps et son stress avant le CFEPD, le BEPC ou le BAC.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Carte 4 : Bilans pédagogiques avec les parents -->
+                <div class="env-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-3">
+                  <article class="h-full bg-[#F8FAFC] border border-slate-200 rounded-xl overflow-hidden flex flex-col">
+                    <div class="relative aspect-[4/3] bg-slate-200 overflow-hidden">
+                      <img
+                        src="/src/assets/images/env_parent_meeting_1796193742800.jpg"
+                        alt="Point pédagogique régulier entre la direction du cabinet et les parents d'élèves"
+                        referrerpolicy="no-referrer"
+                        onerror="handlePhotoError(this, 'env-fallback-4')"
+                        class="w-full h-full object-cover"
+                      />
+                      <div id="env-fallback-4" class="hidden w-full h-full bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] items-center justify-center p-6 text-white text-center font-display font-bold">
+                        Bilans pédagogiques parents
+                      </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                      <p class="text-xs font-medium text-slate-500 mb-1.5">Relation famille-cabinet</p>
+                      <h4 class="font-display font-bold text-lg text-[#0F172A] mb-2">
+                        Bilans pédagogiques parents
+                      </h4>
+                      <p class="text-sm text-slate-600 leading-relaxed">
+                        Échanges réguliers avec les parents sur l'assiduité, les notes obtenues aux devoirs et les ajustements pédagogiques recommandés.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <!-- Indicateurs de pagination du carrousel environnement -->
+            <div id="env-dots" class="flex items-center justify-center gap-2 mt-6" aria-label="Pagination du carrousel d'environnement"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           5. SECTION CONFIANCE & CHIFFRES CLÉS
+           ======================================================================= -->
+      <section class="py-16 sm:py-20 bg-[#1E3A8A] text-white" aria-labelledby="titre-confiance">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6">
+              <p class="text-sm font-semibold text-[#F59E0B] mb-2">
+                Ancrage Local &amp; Exigence
+              </p>
+              <h2 id="titre-confiance" class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight text-balance">
+                La rigueur d'un cabinet dédié à la réussite des élèves nigériens
+              </h2>
+              <p class="text-base text-blue-100 mt-4 leading-relaxed max-w-xl">
+                Implanté au cœur du quartier <strong class="text-white font-semibold">Niamey 2000</strong>, le Cabinet d'Appuis Scolaire MANI offre aux familles un établissement déclaré, structuré et proche de leurs préoccupations quotidiennes.
+              </p>
+              <div class="mt-6 flex flex-wrap items-center gap-6 text-sm text-blue-100">
+                <span>Enseignants qualifiés</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Programmes officiels du Niger</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Suivi parental continu</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-5">
+              <div class="bg-[#0F172A]/45 border border-white/15 rounded-xl p-6">
+                <p class="font-mono font-bold text-3xl sm:text-4xl text-[#F59E0B] tabular-nums">3</p>
+                <p class="font-display font-semibold text-base text-white mt-2">Cycles complets</p>
+                <p class="text-xs sm:text-sm text-blue-100 mt-1">Du Primaire (CI) jusqu'à la Terminale</p>
+              </div>
+              <div class="bg-[#0F172A]/45 border border-white/15 rounded-xl p-6">
+                <p class="font-mono font-bold text-3xl sm:text-4xl text-[#F59E0B] tabular-nums">3</p>
+                <p class="font-display font-semibold text-base text-white mt-2">Examens préparés</p>
+                <p class="text-xs sm:text-sm text-blue-100 mt-1">CFEPD, BEPC et Baccalauréat (A, C, D)</p>
+              </div>
+              <div class="bg-[#0F172A]/45 border border-white/15 rounded-xl p-6">
+                <p class="font-mono font-bold text-3xl sm:text-4xl text-[#F59E0B] tabular-nums">2</p>
+                <p class="font-display font-semibold text-base text-white mt-2">Formules flexibles</p>
+                <p class="text-xs sm:text-sm text-blue-100 mt-1">Au siège à Niamey 2000 ou à domicile</p>
+              </div>
+              <div class="bg-[#0F172A]/45 border border-white/15 rounded-xl p-6">
+                <p class="font-mono font-bold text-3xl sm:text-4xl text-[#F59E0B] tabular-nums">100 %</p>
+                <p class="font-display font-semibold text-base text-white mt-2">Suivi individualisé</p>
+                <p class="text-xs sm:text-sm text-blue-100 mt-1">Compte-rendu régulier transmis aux parents</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           6. SECTION CONTACT & PRÉ-INSCRIPTION WHATSAPP
+           ======================================================================= -->
+      <section id="contact" class="py-16 sm:py-24 bg-[#F8FAFC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-12">
+            <p class="text-sm font-semibold text-[#2563EB] mb-2">
+              Inscriptions &amp; Renseignements
+            </p>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A] tracking-tight text-balance">
+              Pré-inscrire un élève ou demander un renseignement
+            </h2>
+            <p class="text-base text-slate-600 mt-3 leading-relaxed">
+              Remplissez ce formulaire en une minute : votre message structuré est immédiatement préparé pour être envoyé directement sur le WhatsApp de la direction pédagogique (<span class="font-mono tabular-nums font-semibold text-[#1E3A8A]">+227 91 58 44 59</span>).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <!-- Colonne Formulaire -->
+            <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+              <form id="preinscription-form" novalidate class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="parent-name" class="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                      Nom du parent ou tuteur <span class="text-red-600" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="parent-name"
+                      name="parentName"
+                      type="text"
+                      required
+                      placeholder="Ex. : Mme Moussa Abdoulaye"
+                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20"
+                    />
+                    <p id="error-parent-name" class="hidden text-xs text-red-600 mt-1.5" role="alert"></p>
+                  </div>
+
+                  <div>
+                    <label for="parent-phone" class="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                      Téléphone / WhatsApp <span class="text-red-600" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="parent-phone"
+                      name="parentPhone"
+                      type="tel"
+                      required
+                      placeholder="Ex. : +227 90 00 00 00"
+                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-mono tabular-nums text-[#0F172A] placeholder:font-sans placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20"
+                    />
+                    <p id="error-parent-phone" class="hidden text-xs text-red-600 mt-1.5" role="alert"></p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="student-level" class="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                      Niveau scolaire de l'élève <span class="text-red-600" aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      id="student-level"
+                      name="studentLevel"
+                      required
+                      class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-[#0F172A] focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20"
+                    >
+                      <option value="">Sélectionnez un niveau...</option>
+                      <option value="Primaire (CI - CM2)">Primaire (CI &ndash; CM2 / CFEPD)</option>
+                      <option value="Collège (6e - 4e)">Collège (6e &ndash; 4e)</option>
+                      <option value="Collège (3e - Préparation BEPC)">Collège (3e &ndash; Préparation BEPC)</option>
+                      <option value="Lycée (2nde - 1ère)">Lycée (2nde &ndash; 1ère)</option>
+                      <option value="Lycée (Terminale Série A)">Lycée (Terminale Série A)</option>
+                      <option value="Lycée (Terminale Série C)">Lycée (Terminale Série C)</option>
+                      <option value="Lycée (Terminale Série D)">Lycée (Terminale Série D)</option>
+                    </select>
+                    <p id="error-student-level" class="hidden text-xs text-red-600 mt-1.5" role="alert"></p>
+                  </div>
+
+                  <div>
+                    <span class="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                      Formule souhaitée
+                    </span>
+                    <div class="grid grid-cols-2 gap-2.5">
+                      <label class="cursor-pointer">
+                        <input type="radio" name="studyFormat" value="En présentiel au Cabinet (Niamey 2000)" checked class="peer sr-only" />
+                        <span class="flex items-center justify-center text-center px-3 py-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 peer-checked:border-[#1E3A8A] peer-checked:bg-[#1E3A8A]/5 peer-checked:text-[#1E3A8A] peer-focus-visible:ring-2 peer-focus-visible:ring-[#2563EB] transition-colors">
+                          Au Cabinet
+                        </span>
+                      </label>
+                      <label class="cursor-pointer">
+                        <input type="radio" name="studyFormat" value="Cours à domicile" class="peer sr-only" />
+                        <span class="flex items-center justify-center text-center px-3 py-2.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 peer-checked:border-[#1E3A8A] peer-checked:bg-[#1E3A8A]/5 peer-checked:text-[#1E3A8A] peer-focus-visible:ring-2 peer-focus-visible:ring-[#2563EB] transition-colors">
+                          À Domicile
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Matières souhaitées -->
+                <div>
+                  <span class="block text-sm font-semibold text-[#0F172A] mb-2">
+                    Matières souhaitées <span class="text-red-600" aria-hidden="true">*</span>
+                  </span>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" role="group" aria-label="Sélection des matières souhaitées">
+                    <label class="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 text-sm text-slate-700 cursor-pointer">
+                      <input type="checkbox" name="subjects" value="Mathématiques" class="w-4 h-4 accent-[#1E3A8A] rounded" />
+                      <span>Mathématiques</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 text-sm text-slate-700 cursor-pointer">
+                      <input type="checkbox" name="subjects" value="Physique-Chimie" class="w-4 h-4 accent-[#1E3A8A] rounded" />
+                      <span>Physique-Chimie</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 text-sm text-slate-700 cursor-pointer">
+                      <input type="checkbox" name="subjects" value="SVT" class="w-4 h-4 accent-[#1E3A8A] rounded" />
+                      <span>SVT</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 text-sm text-slate-700 cursor-pointer">
+                      <input type="checkbox" name="subjects" value="Français" class="w-4 h-4 accent-[#1E3A8A] rounded" />
+                      <span>Français</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 text-sm text-slate-700 cursor-pointer">
+                      <input type="checkbox" name="subjects" value="Anglais" class="w-4 h-4 accent-[#1E3A8A] rounded" />
+                      <span>Anglais</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 text-sm text-slate-700 cursor-pointer">
+                      <input type="checkbox" name="subjects" value="Aide aux devoirs complète" class="w-4 h-4 accent-[#1E3A8A] rounded" />
+                      <span>Aide aux devoirs</span>
+                    </label>
+                  </div>
+                  <input
+                    id="custom-subjects"
+                    type="text"
+                    placeholder="Autres matières (ex. : Philosophie, Histoire-Géo, Économie...)"
+                    class="mt-3 w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20"
+                  />
+                  <p id="error-subjects" class="hidden text-xs text-red-600 mt-1.5" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="extra-notes" class="block text-sm font-semibold text-[#0F172A] mb-1.5">
+                    Précisions ou disponibilités (optionnel)
+                  </label>
+                  <textarea
+                    id="extra-notes"
+                    rows="2"
+                    placeholder="Ex. : Établissement actuel de l'élève, créneaux préférés..."
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20"
+                  ></textarea>
+                </div>
+
+                <div class="pt-1">
+                  <button
+                    type="submit"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-display font-bold text-sm sm:text-base transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
+                  >
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    Préparer l'envoi sur WhatsApp
+                  </button>
+                </div>
+              </form>
+
+              <!-- Panneau de confirmation & aperçu du message WhatsApp généré -->
+              <div
+                id="whatsapp-result"
+                class="hidden mt-6 p-5 rounded-xl bg-emerald-50 border border-emerald-200"
+                role="status"
+                aria-live="polite"
+              >
+                <div class="flex items-start justify-between gap-4 mb-3">
+                  <div>
+                    <p class="font-display font-bold text-base text-emerald-950">
+                      Demande prête pour l'envoi WhatsApp
+                    </p>
+                    <p class="text-xs text-emerald-800 mt-0.5">
+                      Cliquez sur le bouton ci-dessous pour ouvrir la conversation avec le Cabinet MANI.
+                    </p>
+                  </div>
+                </div>
+                <pre
+                  id="whatsapp-preview-text"
+                  class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-800 bg-white border border-emerald-200 rounded-lg p-3.5 mb-4 leading-relaxed"
+                ></pre>
+                <div class="flex flex-wrap items-center gap-3">
+                  <a
+                    id="whatsapp-launch-link"
+                    href="https://wa.me/22791584459"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#1E3A8A] hover:bg-[#2563EB] text-white font-display font-bold text-sm transition-colors whitespace-nowrap"
+                  >
+                    Envoyer sur WhatsApp (+227 91 58 44 59)
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <line x1="10" x2="21" y1="14" y2="3"></line>
+                    </svg>
+                  </a>
+                  <button
+                    id="copy-whatsapp-btn"
+                    type="button"
+                    class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-emerald-300 bg-white hover:bg-emerald-100/60 text-emerald-950 font-medium text-sm transition-colors whitespace-nowrap"
+                  >
+                    Copier le message
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Colonne Coordonnées & Localisation Niamey 2000 -->
+            <aside class="lg:col-span-5 flex flex-col gap-6">
+              <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                <div>
+                  <p class="text-sm font-semibold text-[#2563EB] mb-2">
+                    Contacts Directs
+                  </p>
+                  <h3 class="font-display font-bold text-2xl text-[#0F172A] mb-5">
+                    Joindre le secrétariat pédagogique
+                  </h3>
+
+                  <div class="space-y-3 mb-7">
+                    <a
+                      href="tel:+22791584459"
+                      class="flex items-center justify-between gap-4 p-4 rounded-xl border border-slate-200 hover:border-[#2563EB] hover:bg-slate-50 transition-colors group"
+                    >
+                      <div class="flex items-center gap-3.5">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1E3A8A]/10 text-[#1E3A8A]">
+                          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                          </svg>
+                        </span>
+                        <div>
+                          <span class="block text-xs text-slate-500">Ligne principale &amp; WhatsApp</span>
+                          <span class="font-mono font-bold text-base text-[#0F172A] tabular-nums">+227 91 58 44 59</span>
+                        </div>
+                      </div>
+                      <span class="text-xs font-semibold text-[#2563EB] group-hover:underline">Appeler</span>
+                    </a>
+
+                    <a
+                      href="tel:+22796165181"
+                      class="flex items-center justify-between gap-4 p-4 rounded-xl border border-slate-200 hover:border-[#2563EB] hover:bg-slate-50 transition-colors group"
+                    >
+                      <div class="flex items-center gap-3.5">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1E3A8A]/10 text-[#1E3A8A]">
+                          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                          </svg>
+                        </span>
+                        <div>
+                          <span class="block text-xs text-slate-500">Ligne secondaire</span>
+                          <span class="font-mono font-bold text-base text-[#0F172A] tabular-nums">+227 96 16 51 81</span>
+                        </div>
+                      </div>
+                      <span class="text-xs font-semibold text-[#2563EB] group-hover:underline">Appeler</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Encart Localisation précise Quartier Niamey 2000 -->
+                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-5">
+                  <div class="flex items-start gap-3 mb-4">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#F59E0B]/20 text-[#0F172A] shrink-0 mt-0.5">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                    </span>
+                    <div>
+                      <h4 class="font-display font-bold text-base text-[#0F172A]">
+                        Quartier Niamey 2000, Niamey, Niger
+                      </h4>
+                      <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        Accueil des parents et séances en présentiel du lundi au samedi, de <span class="font-mono tabular-nums">08h00</span> à <span class="font-mono tabular-nums">19h30</span>.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Plan schématique vectoriel propre du repère géographique -->
+                  <div class="rounded-lg bg-white border border-slate-200 p-4">
+                    <svg viewBox="0 0 360 120" class="w-full h-28" role="img" aria-label="Repère géographique du Cabinet d'Appuis Scolaire MANI au Quartier Niamey 2000">
+                      <rect x="0" y="0" width="360" height="120" rx="6" fill="#F8FAFC" />
+                      <!-- Trame de voirie stylisée -->
+                      <path d="M0 38 H360 M0 82 H360 M95 0 V120 M255 0 V120" stroke="#E2E8F0" stroke-width="6" />
+                      <path d="M0 38 H360" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4" />
+                      <!-- Îlot Niamey 2000 -->
+                      <rect x="115" y="48" width="120" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+                      <!-- Marqueur Cabinet MANI -->
+                      <circle cx="175" cy="60" r="9" fill="#1E3A8A" />
+                      <circle cx="175" cy="60" r="3.5" fill="#F59E0B" />
+                      <text x="175" y="25" text-anchor="middle" fill="#1E3A8A" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">
+                        Cabinet d'Appuis Scolaire MANI
+                      </text>
+                      <text x="175" y="103" text-anchor="middle" fill="#475569" font-family="DM Sans, sans-serif" font-size="10" font-weight="500">
+                        Quartier Niamey 2000 &middot; Niamey, Niger
+                      </text>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================================
+         7. PIED DE PAGE (Footer avec Logo, Coordonnées & Mentions légales)
+         ======================================================================= -->
+    <footer class="bg-[#0F172A] text-slate-300 border-t border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+          <!-- Identité & Description -->
+          <div class="md:col-span-5">
+            <a href="#accueil" class="inline-flex items-center gap-3 mb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] rounded-lg">
+              <span class="inline-flex items-center justify-center h-14 w-14 rounded-xl bg-white overflow-hidden shrink-0">
+                <img
+                  id="footer-logo-img"
+                  src="/assets/aistudio/logo_mani_v3__1_-removebg-preview_d90f26d5.png"
+                  alt="Logo du Cabinet d'Appuis Scolaire MANI"
+                  onerror="handleLogoError(this, 'footer-logo-fallback')"
+                  class="w-full h-full object-contain scale-[1.45] origin-bottom"
+                />
+              </span>
+              <span
+                id="footer-logo-fallback"
+                aria-hidden="true"
+                class="hidden items-center justify-center h-11 px-3 rounded-lg bg-[#1E3A8A] text-white font-display font-extrabold text-sm tracking-wider border-b-2 border-[#F59E0B] shrink-0"
+              >
+                MANI
+              </span>
+              <span class="font-display font-bold text-lg text-white">
+                Cabinet d'Appuis Scolaire MANI
+              </span>
+            </a>
+            <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+              Établissement de soutien scolaire et d'encadrement pédagogique à Niamey 2000. Accompagnement rigoureux du Primaire au Lycée, préparation aux examens nationaux (CFEPD, BEPC, BAC) en présentiel et à domicile.
+            </p>
+          </div>
+
+          <!-- Liens rapides -->
+          <div class="md:col-span-3">
+            <h3 class="font-display font-semibold text-sm text-white mb-4">Navigation</h3>
+            <ul class="space-y-2.5 text-sm text-slate-400">
+              <li><a href="#accueil" class="hover:text-white transition-colors">Accueil</a></li>
+              <li><a href="#programmes" class="hover:text-white transition-colors">Nos Programmes</a></li>
+              <li><a href="#methodologie" class="hover:text-white transition-colors">Méthodologie</a></li>
+              <li><a href="#environnement" class="hover:text-white transition-colors">Galerie &amp; Vie du Cabinet</a></li>
+              <li><a href="#contact" class="hover:text-white transition-colors">Contact &amp; Pré-inscription</a></li>
+            </ul>
+          </div>
+
+          <!-- Contacts & Adresse -->
+          <div class="md:col-span-4">
+            <h3 class="font-display font-semibold text-sm text-white mb-4">Coordonnées</h3>
+            <ul class="space-y-2.5 text-sm text-slate-400">
+              <li>
+                <span class="text-slate-300 font-medium">Adresse :</span>
+                Quartier Niamey 2000, Niamey, Niger
+              </li>
+              <li>
+                <span class="text-slate-300 font-medium">Téléphone / WhatsApp :</span>
+                <a href="tel:+22791584459" class="font-mono tabular-nums text-white hover:text-[#F59E0B] transition-colors">+227 91 58 44 59</a>
+              </li>
+              <li>
+                <span class="text-slate-300 font-medium">Téléphone secondaire :</span>
+                <a href="tel:+22796165181" class="font-mono tabular-nums text-white hover:text-[#F59E0B] transition-colors">+227 96 16 51 81</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Barre inférieure légale obligatoire -->
+        <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+          <p>
+            &copy; <span id="current-year">2026</span> Cabinet d'Appuis Scolaire MANI. Tous droits réservés.
+          </p>
+          <p class="font-mono text-slate-300 tabular-nums">
+            NIF : 153633/P &middot; RCCM : NE-NIM-A10-05126
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =======================================================================
+         BOUTON WHATSAPP FLOTTANT (Compact en bas à droite)
+         ======================================================================= -->
+    <a
+      href="https://wa.me/22791584459?text=Bonjour%20Cabinet%20d%27Appuis%20Scolaire%20MANI%2C%20je%20souhaite%20obtenir%20des%20renseignements%20pour%20inscrire%20un%20%C3%A9l%C3%A8ve."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contacter le Cabinet MANI sur WhatsApp"
+      class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 h-12 px-4 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-display font-bold text-sm shadow-lg transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
+    >
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      </svg>
+      <span class="hidden sm:inline whitespace-nowrap">WhatsApp</span>
+    </a>
+
+    <!-- =======================================================================
+         JAVASCRIPT PUR (ES6+) : Interactions, Carrousels, Filtres & WhatsApp
+         ======================================================================= -->
+    <script>
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Année dynamique dans le footer
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        /* -------------------------------------------------------------------
+         * 1. MENU MOBILE
+         * ------------------------------------------------------------------- */
+        const menuToggleBtn = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        const setMobileMenuState = (isOpen) => {
+          if (!mobileMenu || !menuToggleBtn) return;
+          mobileMenu.classList.toggle('hidden', !isOpen);
+          menuToggleBtn.setAttribute('aria-expanded', String(isOpen));
+          menuToggleBtn.setAttribute(
+            'aria-label',
+            isOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation'
+          );
+          if (iconOpen && iconClose) {
+            iconOpen.classList.toggle('hidden', isOpen);
+            iconClose.classList.toggle('hidden', !isOpen);
+          }
+        };
+
+        if (menuToggleBtn) {
+          menuToggleBtn.addEventListener('click', () => {
+            const expanded = menuToggleBtn.getAttribute('aria-expanded') === 'true';
+            setMobileMenuState(!expanded);
+          });
+        }
+
+        mobileNavLinks.forEach((link) => {
+          link.addEventListener('click', () => setMobileMenuState(false));
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            setMobileMenuState(false);
+          }
+        });
+
+        /* -------------------------------------------------------------------
+         * 2. CARROUSEL HERO PRINCIPAL
+         * ------------------------------------------------------------------- */
+        const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+        const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
+        const heroPrevBtn = document.getElementById('hero-prev');
+        const heroNextBtn = document.getElementById('hero-next');
+        const heroSection = document.getElementById('accueil');
+
+        let currentHeroIndex = 0;
+        let heroAutoTimer = null;
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const renderHeroSlide = (index) => {
+          if (!heroSlides.length) return;
+          currentHeroIndex = (index + heroSlides.length) % heroSlides.length;
+
+          heroSlides.forEach((slide, i) => {
+            const isActive = i === currentHeroIndex;
+            slide.classList.toggle('is-active', isActive);
+            slide.setAttribute('aria-hidden', String(!isActive));
+          });
+
+          heroDots.forEach((dot, i) => {
+            const isActive = i === currentHeroIndex;
+            dot.setAttribute('aria-selected', String(isActive));
+            dot.classList.toggle('w-8', isActive);
+            dot.classList.toggle('bg-[#F59E0B]', isActive);
+            dot.classList.toggle('w-3', !isActive);
+            dot.classList.toggle('bg-white/40', !isActive);
+          });
+        };
+
+        const startHeroAutoplay = () => {
+          if (prefersReducedMotion || heroAutoTimer) return;
+          heroAutoTimer = window.setInterval(() => {
+            renderHeroSlide(currentHeroIndex + 1);
+          }, 6000);
+        };
+
+        const stopHeroAutoplay = () => {
+          if (heroAutoTimer) {
+            window.clearInterval(heroAutoTimer);
+            heroAutoTimer = null;
+          }
+        };
+
+        if (heroPrevBtn) {
+          heroPrevBtn.addEventListener('click', () => {
+            stopHeroAutoplay();
+            renderHeroSlide(currentHeroIndex - 1);
+            startHeroAutoplay();
+          });
+        }
+
+        if (heroNextBtn) {
+          heroNextBtn.addEventListener('click', () => {
+            stopHeroAutoplay();
+            renderHeroSlide(currentHeroIndex + 1);
+            startHeroAutoplay();
+          });
+        }
+
+        heroDots.forEach((dot) => {
+          dot.addEventListener('click', () => {
+            const targetIndex = Number(dot.getAttribute('data-slide-to') || '0');
+            stopHeroAutoplay();
+            renderHeroSlide(targetIndex);
+            startHeroAutoplay();
+          });
+        });
+
+        if (heroSection) {
+          heroSection.addEventListener('mouseenter', stopHeroAutoplay);
+          heroSection.addEventListener('mouseleave', startHeroAutoplay);
+          heroSection.addEventListener('focusin', stopHeroAutoplay);
+          heroSection.addEventListener('focusout', startHeroAutoplay);
+        }
+
+        startHeroAutoplay();
+
+        /* -------------------------------------------------------------------
+         * 3. FILTRE DES PROGRAMMES & BASCULE PRÉSENTIEL / DOMICILE
+         * ------------------------------------------------------------------- */
+        const filterButtons = Array.from(document.querySelectorAll('.program-filter'));
+        const programCards = Array.from(document.querySelectorAll('.program-card'));
+
+        filterButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const selectedFilter = btn.getAttribute('data-filter') || 'all';
+
+            filterButtons.forEach((item) => {
+              const isSelected = item === btn;
+              item.classList.toggle('bg-white', isSelected);
+              item.classList.toggle('text-[#1E3A8A]', isSelected);
+              item.classList.toggle('shadow-sm', isSelected);
+              item.classList.toggle('text-slate-600', !isSelected);
+            });
+
+            programCards.forEach((card) => {
+              const category = card.getAttribute('data-category');
+              const isVisible = selectedFilter === 'all' || category === selectedFilter;
+              card.classList.toggle('hidden', !isVisible);
+            });
+          });
+        });
+
+        const formulaTabs = Array.from(document.querySelectorAll('.formula-tab'));
+        const panelPresentiel = document.getElementById('panel-presentiel');
+        const panelDomicile = document.getElementById('panel-domicile');
+        const formulaCtaBtn = document.getElementById('formula-cta-btn');
+        window.activeCabinetFormula = 'presentiel';
+
+        formulaTabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const formula = tab.getAttribute('data-formula') || 'presentiel';
+            window.activeCabinetFormula = formula;
+
+            formulaTabs.forEach((item) => {
+              const active = item === tab;
+              item.setAttribute('aria-selected', String(active));
+              item.classList.toggle('bg-[#F59E0B]', active);
+              item.classList.toggle('text-[#0F172A]', active);
+              item.classList.toggle('text-blue-100', !active);
+            });
+
+            if (panelPresentiel && panelDomicile) {
+              panelPresentiel.classList.toggle('hidden', formula !== 'presentiel');
+              panelDomicile.classList.toggle('hidden', formula !== 'domicile');
+            }
+
+            if (formulaCtaBtn) {
+              formulaCtaBtn.textContent =
+                formula === 'presentiel'
+                  ? 'Choisir la formule au Cabinet'
+                  : 'Choisir la formule à Domicile';
+            }
+          });
+        });
+
+        /* -------------------------------------------------------------------
+         * 4. CARROUSEL HORIZONTAL "L'ENVIRONNEMENT D'APPRENTISSAGE"
+         * ------------------------------------------------------------------- */
+        const envTrack = document.getElementById('env-track');
+        const envSlides = Array.from(document.querySelectorAll('.env-slide'));
+        const envPrevBtn = document.getElementById('env-prev');
+        const envNextBtn = document.getElementById('env-next');
+        const envDotsContainer = document.getElementById('env-dots');
+
+        let envIndex = 0;
+
+        const getVisibleEnvCards = () => {
+          if (window.innerWidth >= 1024) return 3;
+          if (window.innerWidth >= 768) return 2;
+          return 1;
+        };
+
+        const renderEnvDots = (maxIndex) => {
+          if (!envDotsContainer) return;
+          envDotsContainer.innerHTML = '';
+          const totalPages = maxIndex + 1;
+
+          for (let i = 0; i < totalPages; i += 1) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', `Afficher la vue ${i + 1} sur ${totalPages}`);
+            dot.className =
+              i === envIndex
+                ? 'h-2 w-7 rounded-full bg-[#1E3A8A] transition-all'
+                : 'h-2 w-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all';
+            dot.addEventListener('click', () => {
+              envIndex = i;
+              updateEnvCarousel();
+            });
+            envDotsContainer.appendChild(dot);
+          }
+        };
+
+        const updateEnvCarousel = () => {
+          if (!envTrack || !envSlides.length) return;
+          const visibleCards = getVisibleEnvCards();
+          const maxIndex = Math.max(0, envSlides.length - visibleCards);
+          if (envIndex > maxIndex) envIndex = maxIndex;
+          if (envIndex < 0) envIndex = 0;
+
+          const shiftPercent = (100 / visibleCards) * envIndex;
+          envTrack.style.transform = `translate3d(-${shiftPercent}%, 0, 0)`;
+
+          if (envPrevBtn) envPrevBtn.disabled = envIndex === 0;
+          if (envNextBtn) envNextBtn.disabled = envIndex >= maxIndex;
+
+          renderEnvDots(maxIndex);
+        };
+
+        if (envPrevBtn) {
+          envPrevBtn.addEventListener('click', () => {
+            envIndex -= 1;
+            updateEnvCarousel();
+          });
+        }
+
+        if (envNextBtn) {
+          envNextBtn.addEventListener('click', () => {
+            envIndex += 1;
+            updateEnvCarousel();
+          });
+        }
+
+        // Prise en charge tactile (swipe horizontal sur mobile/tablette)
+        let touchStartX = 0;
+        if (envTrack) {
+          envTrack.addEventListener(
+            'touchstart',
+            (e) => {
+              touchStartX = e.changedTouches[0].clientX;
+            },
+            { passive: true }
+          );
+          envTrack.addEventListener(
+            'touchend',
+            (e) => {
+              const deltaX = e.changedTouches[0].clientX - touchStartX;
+              if (Math.abs(deltaX) > 40) {
+                envIndex += deltaX < 0 ? 1 : -1;
+                updateEnvCarousel();
+              }
+            },
+            { passive: true }
+          );
+        }
+
+        window.addEventListener('resize', updateEnvCarousel);
+        updateEnvCarousel();
+
+        /* -------------------------------------------------------------------
+         * 5. FORMULAIRE DE PRÉ-INSCRIPTION & GÉNÉRATION WHATSAPP
+         * ------------------------------------------------------------------- */
+        const form = document.getElementById('preinscription-form');
+        const resultBox = document.getElementById('whatsapp-result');
+        const previewTextEl = document.getElementById('whatsapp-preview-text');
+        const launchLinkEl = document.getElementById('whatsapp-launch-link');
+        const copyBtn = document.getElementById('copy-whatsapp-btn');
+
+        const clearFieldError = (inputId, errorId) => {
+          const input = document.getElementById(inputId);
+          const error = document.getElementById(errorId);
+          if (input) input.classList.remove('border-red-500');
+          if (error) {
+            error.textContent = '';
+            error.classList.add('hidden');
+          }
+        };
+
+        const setFieldError = (inputId, errorId, message) => {
+          const input = document.getElementById(inputId);
+          const error = document.getElementById(errorId);
+          if (input) input.classList.add('border-red-500');
+          if (error) {
+            error.textContent = message;
+            error.classList.remove('hidden');
+          }
+        };
+
+        if (form) {
+          form.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const parentName = (document.getElementById('parent-name')?.value || '').trim();
+            const parentPhone = (document.getElementById('parent-phone')?.value || '').trim();
+            const studentLevel = (document.getElementById('student-level')?.value || '').trim();
+            const customSubjects = (document.getElementById('custom-subjects')?.value || '').trim();
+            const extraNotes = (document.getElementById('extra-notes')?.value || '').trim();
+
+            const selectedFormat =
+              document.querySelector('input[name="studyFormat"]:checked')?.value ||
+              'En présentiel au Cabinet (Niamey 2000)';
+
+            const checkedSubjects = Array.from(
+              document.querySelectorAll('input[name="subjects"]:checked')
+            ).map((el) => el.value);
+
+            if (customSubjects) {
+              checkedSubjects.push(customSubjects);
+            }
+
+            // Réinitialisation des messages d'erreur
+            clearFieldError('parent-name', 'error-parent-name');
+            clearFieldError('parent-phone', 'error-parent-phone');
+            clearFieldError('student-level', 'error-student-level');
+            clearFieldError('custom-subjects', 'error-subjects');
+
+            let isValid = true;
+
+            if (parentName.length < 2) {
+              setFieldError('parent-name', 'error-parent-name', 'Veuillez saisir le nom du parent ou tuteur.');
+              isValid = false;
+            }
+
+            const digitsOnly = parentPhone.replace(/\D/g, '');
+            if (digitsOnly.length < 8) {
+              setFieldError('parent-phone', 'error-parent-phone', 'Veuillez saisir un numéro de téléphone valide (au moins 8 chiffres).');
+              isValid = false;
+            }
+
+            if (!studentLevel) {
+              setFieldError('student-level', 'error-student-level', 'Veuillez sélectionner le niveau de l\'élève.');
+              isValid = false;
+            }
+
+            if (checkedSubjects.length === 0) {
+              setFieldError('custom-subjects', 'error-subjects', 'Veuillez sélectionner ou préciser au moins une matière.');
+              isValid = false;
+            }
+
+            if (!isValid) {
+              return;
+            }
+
+            const structuredMessageLines = [
+              'Bonjour Cabinet d\'Appuis Scolaire MANI,',
+              '',
+              'Je souhaite effectuer une demande de renseignements / pré-inscription :',
+              `- Parent / Tuteur : ${parentName}`,
+              `- Téléphone : ${parentPhone}`,
+              `- Niveau de l'élève : ${studentLevel}`,
+              `- Formule souhaitée : ${selectedFormat}`,
+              `- Matières : ${checkedSubjects.join(', ')}`,
+            ];
+
+            if (extraNotes) {
+              structuredMessageLines.push(`- Précisions : ${extraNotes}`);
+            }
+
+            structuredMessageLines.push('', 'Merci de me recontacter pour convenir des modalités.');
+
+            const finalMessage = structuredMessageLines.join('\n');
+            const whatsappUrl = `https://wa.me/22791584459?text=${encodeURIComponent(finalMessage)}`;
+
+            if (previewTextEl) previewTextEl.textContent = finalMessage;
+            if (launchLinkEl) launchLinkEl.setAttribute('href', whatsappUrl);
+            if (resultBox) {
+              resultBox.classList.remove('hidden');
+              resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+        }
+
+        if (copyBtn && previewTextEl) {
+          copyBtn.addEventListener('click', async () => {
+            const textToCopy = previewTextEl.textContent || '';
+            try {
+              await navigator.clipboard.writeText(textToCopy);
+              copyBtn.textContent = 'Message copié';
+              window.setTimeout(() => {
+                copyBtn.textContent = 'Copier le message';
+              }, 2200);
+            } catch {
+              copyBtn.textContent = 'Utilisez le bouton Envoyer';
+            }
+          });
+        }
+      });
+
+      /**
+       * Pré-remplit le formulaire depuis les cartes "Nos Programmes"
+       * et fait défiler jusqu'à la section de pré-inscription.
+       */
+      function selectProgramForRegistration(levelValue, defaultSubject) {
+        const levelSelect = document.getElementById('student-level');
+        if (levelSelect) {
+          levelSelect.value = levelValue;
+        }
+
+        const subjectCheckboxes = document.querySelectorAll('input[name="subjects"]');
+        subjectCheckboxes.forEach((box) => {
+          if (box.value === defaultSubject) {
+            box.checked = true;
+          }
+        });
+
+        const contactSection = document.getElementById('contact');
+        if (contactSection) {
+          contactSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        window.setTimeout(() => {
+          document.getElementById('parent-name')?.focus();
+        }, 450);
+      }
+
+      /**
+       * Pré-sélectionne la formule choisie (Cabinet ou Domicile) dans le formulaire.
+       */
+      function selectFormulaFromCard() {
+        const activeFormula = window.activeCabinetFormula || 'presentiel';
+        const targetValue =
+          activeFormula === 'domicile'
+            ? 'Cours à domicile'
+            : 'En présentiel au Cabinet (Niamey 2000)';
+
+        const radios = document.querySelectorAll('input[name="studyFormat"]');
+        radios.forEach((radio) => {
+          radio.checked = radio.value === targetValue;
+        });
+
+        const contactSection = document.getElementById('contact');
+        if (contactSection) {
+          contactSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        window.setTimeout(() => {
+          document.getElementById('parent-name')?.focus();
+        }, 450);
+      }
+    </script>
+
+    <!-- Entrée Vite conservée pour la compatibilité du serveur de développement et du build -->
+    <div id="root" hidden></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

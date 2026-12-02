@@ -1,0 +1,6 @@
+{
+  "name": "Cabinet d'Appuis Scolaire MANI",
+  "description": "Site officiel du Cabinet d'Appuis Scolaire MANI à Niamey 2000 (Niger) : soutien scolaire du Primaire au Lycée, préparation aux examens CFEPD, BEPC et Baccalauréat, cours en présentiel et à domicile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
