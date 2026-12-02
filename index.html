@@ -110,6 +110,7 @@
       @media (prefers-reduced-motion: reduce) {
         .hero-slide,
         .env-track,
+        .testimonials-track,
         * {
           transition-duration: 0.01ms !important;
           scroll-behavior: auto !important;
@@ -1071,6 +1072,183 @@
       </section>
 
       <!-- =======================================================================
+           5B. CARROUSEL DE TÉMOIGNAGES D'ÉLÈVES (Preuve sociale attribuée)
+           ======================================================================= -->
+      <section
+        id="temoignages"
+        class="py-16 sm:py-24 bg-white border-b border-slate-200"
+        aria-roledescription="carrousel"
+        aria-label="Témoignages d'élèves du Cabinet d'Appuis Scolaire MANI"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+            <div class="max-w-2xl">
+              <p class="text-sm font-semibold text-[#2563EB] mb-2">
+                Paroles d'Élèves &amp; Progrès Constatés
+              </p>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A] tracking-tight text-balance">
+                Des parcours concrets vers la réussite aux examens
+              </h2>
+              <p class="text-base text-slate-600 mt-3 leading-relaxed">
+                Découvrez comment nos élèves du Primaire, du Collège et du Lycée à Niamey ont surmonté leurs difficultés grâce à un encadrement méthodique.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 self-start sm:self-auto shrink-0">
+              <button
+                id="testimonials-prev"
+                type="button"
+                class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[#1E3A8A] disabled:opacity-40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                aria-label="Témoignage précédent"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button
+                id="testimonials-next"
+                type="button"
+                class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[#1E3A8A] disabled:opacity-40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                aria-label="Témoignage suivant"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-hidden">
+            <div
+              id="testimonials-track"
+              class="testimonials-track flex transition-transform duration-500 ease-out -mx-3"
+            >
+              <!-- Témoignage 1 -->
+              <div class="testimonial-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-3">
+                <article class="h-full bg-[#F8FAFC] border border-slate-200 rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <p class="text-xs font-medium text-slate-500 mb-4">
+                      Terminale D &middot; Préparation BAC &middot; En présentiel
+                    </p>
+                    <blockquote class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+                      &laquo; En début d'année, je perdais mes moyens sur les exercices de chimie organique et de génétique. Grâce aux séances en petit groupe et aux deux examens blancs mensuels au Cabinet MANI, ma moyenne scientifique est passée de 09/20 à 14,5/20 avant le Baccalauréat. &raquo;
+                    </blockquote>
+                  </div>
+                  <div class="pt-4 border-t border-slate-200 flex items-center gap-3.5">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1E3A8A] text-white font-display font-bold text-sm shrink-0" aria-hidden="true">
+                      AI
+                    </span>
+                    <div>
+                      <p class="font-display font-bold text-sm text-[#0F172A]">Aïchatou Issoufou</p>
+                      <p class="text-xs text-slate-500">Élève en Terminale D &middot; Niamey 2000</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Témoignage 2 -->
+              <div class="testimonial-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-3">
+                <article class="h-full bg-[#F8FAFC] border border-slate-200 rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <p class="text-xs font-medium text-slate-500 mb-4">
+                      Classe de 3e &middot; Préparation BEPC &middot; Tutorat individuel
+                    </p>
+                    <blockquote class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+                      &laquo; Les démonstrations de géométrie et les équations me bloquaient complètement. Le tutorat individuel m'a aidé à reprendre les bases de 4e étape par étape, ce qui m'a permis d'aborder les épreuves de mathématiques du BEPC avec méthode et sérénité. &raquo;
+                    </blockquote>
+                  </div>
+                  <div class="pt-4 border-t border-slate-200 flex items-center gap-3.5">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1E3A8A] text-white font-display font-bold text-sm shrink-0" aria-hidden="true">
+                      OH
+                    </span>
+                    <div>
+                      <p class="font-display font-bold text-sm text-[#0F172A]">Oumarou Hassane</p>
+                      <p class="text-xs text-slate-500">Élève de 3e &middot; Niamey</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Témoignage 3 -->
+              <div class="testimonial-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-3">
+                <article class="h-full bg-[#F8FAFC] border border-slate-200 rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <p class="text-xs font-medium text-slate-500 mb-4">
+                      Cycle Primaire &middot; CM2 / CFEPD &middot; Aide aux devoirs
+                    </p>
+                    <blockquote class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+                      &laquo; Avant d'intégrer l'aide aux devoirs du soir, j'avais des difficultés en lecture rapide et en résolution de problèmes. L'encadrement quotidien m'a rendue autonome dans mes cahiers et m'a permis d'obtenir mon CFEPD dès le premier tour. &raquo;
+                    </blockquote>
+                  </div>
+                  <div class="pt-4 border-t border-slate-200 flex items-center gap-3.5">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1E3A8A] text-white font-display font-bold text-sm shrink-0" aria-hidden="true">
+                      MS
+                    </span>
+                    <div>
+                      <p class="font-display font-bold text-sm text-[#0F172A]">Mariama Saley</p>
+                      <p class="text-xs text-slate-500">Élève de CM2 &middot; Quartier Niamey 2000</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Témoignage 4 -->
+              <div class="testimonial-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-3">
+                <article class="h-full bg-[#F8FAFC] border border-slate-200 rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <p class="text-xs font-medium text-slate-500 mb-4">
+                      Terminale C &middot; Maths &amp; Physique &middot; En présentiel
+                    </p>
+                    <blockquote class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+                      &laquo; Le rythme des devoirs en Terminale C demande une vraie rigueur de rédaction. Au cabinet, les enseignants insistent sur chaque justification en analyse et en mécanique, ce qui m'a fait gagner de précieux points sur mes copies de composition. &raquo;
+                    </blockquote>
+                  </div>
+                  <div class="pt-4 border-t border-slate-200 flex items-center gap-3.5">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1E3A8A] text-white font-display font-bold text-sm shrink-0" aria-hidden="true">
+                      IA
+                    </span>
+                    <div>
+                      <p class="font-display font-bold text-sm text-[#0F172A]">Ibrahim Adamou</p>
+                      <p class="text-xs text-slate-500">Élève en Terminale C &middot; Niamey</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Témoignage 5 -->
+              <div class="testimonial-slide w-full md:w-1/2 lg:w-1/3 shrink-0 px-3">
+                <article class="h-full bg-[#F8FAFC] border border-slate-200 rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <p class="text-xs font-medium text-slate-500 mb-4">
+                      Terminale A &middot; Philosophie &amp; Français &middot; À domicile
+                    </p>
+                    <blockquote class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+                      &laquo; Avec un répétiteur MANI à domicile deux soirs par semaine, j'ai appris à structurer mes plans de dissertation en philosophie et en français. Mes notes de devoirs surveillés ont progressé de 4 points dès le deuxième trimestre. &raquo;
+                    </blockquote>
+                  </div>
+                  <div class="pt-4 border-t border-slate-200 flex items-center gap-3.5">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1E3A8A] text-white font-display font-bold text-sm shrink-0" aria-hidden="true">
+                      FA
+                    </span>
+                    <div>
+                      <p class="font-display font-bold text-sm text-[#0F172A]">Fati Abdourahamane</p>
+                      <p class="text-xs text-slate-500">Élève en Terminale A &middot; Niamey</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="testimonials-dots"
+            class="flex items-center justify-center gap-2 mt-7"
+            aria-label="Pagination du carrousel de témoignages"
+          ></div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
            6. SECTION CONTACT & PRÉ-INSCRIPTION WHATSAPP
            ======================================================================= -->
       <section id="contact" class="py-16 sm:py-24 bg-[#F8FAFC]">
@@ -1756,6 +1934,99 @@
 
         window.addEventListener('resize', updateEnvCarousel);
         updateEnvCarousel();
+
+        /* -------------------------------------------------------------------
+         * 4B. CARROUSEL DE TÉMOIGNAGES D'ÉLÈVES
+         * ------------------------------------------------------------------- */
+        const testimonialsTrack = document.getElementById('testimonials-track');
+        const testimonialSlides = Array.from(document.querySelectorAll('.testimonial-slide'));
+        const testimonialsPrevBtn = document.getElementById('testimonials-prev');
+        const testimonialsNextBtn = document.getElementById('testimonials-next');
+        const testimonialsDotsContainer = document.getElementById('testimonials-dots');
+
+        let testimonialsIndex = 0;
+
+        const getVisibleTestimonialCards = () => {
+          if (window.innerWidth >= 1024) return 3;
+          if (window.innerWidth >= 768) return 2;
+          return 1;
+        };
+
+        const renderTestimonialsDots = (maxIndex) => {
+          if (!testimonialsDotsContainer) return;
+          testimonialsDotsContainer.innerHTML = '';
+          const totalPages = maxIndex + 1;
+
+          for (let i = 0; i < totalPages; i += 1) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', `Afficher les témoignages ${i + 1} sur ${totalPages}`);
+            dot.className =
+              i === testimonialsIndex
+                ? 'h-2 w-7 rounded-full bg-[#1E3A8A] transition-all'
+                : 'h-2 w-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all';
+            dot.addEventListener('click', () => {
+              testimonialsIndex = i;
+              updateTestimonialsCarousel();
+            });
+            testimonialsDotsContainer.appendChild(dot);
+          }
+        };
+
+        const updateTestimonialsCarousel = () => {
+          if (!testimonialsTrack || !testimonialSlides.length) return;
+          const visibleCards = getVisibleTestimonialCards();
+          const maxIndex = Math.max(0, testimonialSlides.length - visibleCards);
+          if (testimonialsIndex > maxIndex) testimonialsIndex = maxIndex;
+          if (testimonialsIndex < 0) testimonialsIndex = 0;
+
+          const shiftPercent = (100 / visibleCards) * testimonialsIndex;
+          testimonialsTrack.style.transform = `translate3d(-${shiftPercent}%, 0, 0)`;
+
+          if (testimonialsPrevBtn) testimonialsPrevBtn.disabled = testimonialsIndex === 0;
+          if (testimonialsNextBtn) testimonialsNextBtn.disabled = testimonialsIndex >= maxIndex;
+
+          renderTestimonialsDots(maxIndex);
+        };
+
+        if (testimonialsPrevBtn) {
+          testimonialsPrevBtn.addEventListener('click', () => {
+            testimonialsIndex -= 1;
+            updateTestimonialsCarousel();
+          });
+        }
+
+        if (testimonialsNextBtn) {
+          testimonialsNextBtn.addEventListener('click', () => {
+            testimonialsIndex += 1;
+            updateTestimonialsCarousel();
+          });
+        }
+
+        let testimonialsTouchStartX = 0;
+        if (testimonialsTrack) {
+          testimonialsTrack.addEventListener(
+            'touchstart',
+            (e) => {
+              testimonialsTouchStartX = e.changedTouches[0].clientX;
+            },
+            { passive: true }
+          );
+          testimonialsTrack.addEventListener(
+            'touchend',
+            (e) => {
+              const deltaX = e.changedTouches[0].clientX - testimonialsTouchStartX;
+              if (Math.abs(deltaX) > 40) {
+                testimonialsIndex += deltaX < 0 ? 1 : -1;
+                updateTestimonialsCarousel();
+              }
+            },
+            { passive: true }
+          );
+        }
+
+        window.addEventListener('resize', updateTestimonialsCarousel);
+        updateTestimonialsCarousel();
 
         /* -------------------------------------------------------------------
          * 5. FORMULAIRE DE PRÉ-INSCRIPTION & GÉNÉRATION WHATSAPP
